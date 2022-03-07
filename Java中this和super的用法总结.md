@@ -9,7 +9,6 @@ this的用法在java中大体可以分为3种：
 这种就不用讲了，this相当于是指向当前对象本身。
 
 ### 2.形参与成员名字重名，用this来区分：
-
 `class Person {
     private int age = 10;
     public Person(){
@@ -20,7 +19,6 @@ this的用法在java中大体可以分为3种：
         return this.age;
     }
 }
- 
 public class test1 {
     public static void main(String[] args) {
         Person Harry = new Person();
