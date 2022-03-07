@@ -10,23 +10,23 @@ this的用法在java中大体可以分为3种：
 
 ### 2.形参与成员名字重名，用this来区分：
 
-`class Person {`
-    `private int age = 10;`
-    `public Person(){`
-    `System.out.println("初始化年龄："+age);`
-`}`
-    `public int GetAge(int age){`
-        `this.age = age;`
-        `return this.age;`
-    `}`
-`}`
+`class Person {
+    private int age = 10;
+    public Person(){
+    System.out.println("初始化年龄："+age);
+}
+    public int GetAge(int age){
+        this.age = age;
+        return this.age;
+    }
+}
  
-`public class test1 {`
-    `public static void main(String[] args) {`
-        `Person Harry = new Person();`
-        `System.out.println("Harry's age is "+Harry.GetAge(12));`
-    `}`
-`}       `
+public class test1 {
+    public static void main(String[] args) {
+        Person Harry = new Person();
+        System.out.println("Harry's age is "+Harry.GetAge(12));
+    }
+}       `
 运行结果：
 
 初始化年龄：10
@@ -50,27 +50,27 @@ super也有三种用法：
 
 ### 2.子类中的成员变量或方法与父类中的成员变量或方法同名
 
-`class Country {`
-    `String name;`
-    `void value() {`
-       `name = "China";`
-    `}`
-`}`
+`class Country {
+    String name;
+    void value() {
+       name = "China";
+    }
+}
   
-`class City extends Country {`
-    `String name;`
-    `void value() {`
-    `name = "Shanghai";`
-    `super.value();      //调用父类的方法`
-    `System.out.println(name);`
-    `System.out.println(super.name);`
-    `}`
+class City extends Country {
+    String name;
+    void value() {
+    name = "Shanghai";
+    super.value();      //调用父类的方法
+    System.out.println(name);
+    System.out.println(super.name);
+    }
   
-    `public static void main(String[] args) {`
-       `City c=new City();`
-       `c.value();`
-       `}`
-`}`
+    public static void main(String[] args) {
+       City c=new City();
+       c.value();
+       }
+}`
 运行结果：
 
 Shanghai
@@ -83,42 +83,27 @@ China
 super（参数）：调用父类中的某一个构造函数（应该为构造函数中的第一条语句）。
 this（参数）：调用本类中另一种形式的构造函数（应该为构造函数中的第一条语句）。
 
-`class Person { `
-    `public static void prt(String s) { `
-       `System.out.println(s); `
-    `} `
-   
-    `Person() { `
-       `prt("父类·无参数构造方法： "+"A Person."); `
-    `}//构造方法(1) `
-    
-    `Person(String name) { `
-       `prt("父类·含一个参数的构造方法： "+"A person's name is " + name); `
-    `}//构造方法(2) `
-`} `
-    
-`public class Chinese extends Person { `
-    `Chinese() { `
-       `super(); // 调用父类构造方法（1） `
-       `prt("子类·调用父类”无参数构造方法“： "+"A chinese coder."); `
-    `} `
-    
-    `Chinese(String name) { `
-       `super(name);// 调用父类具有相同形参的构造方法（2） `
-       `prt("子类·调用父类”含一个参数的构造方法“： "+"his name is " + name); `
-    `} `
-    
-    `Chinese(String name, int age) { `
-       `this(name);// 调用具有相同形参的构造方法（3） `
-       `prt("子类：调用子类具有相同形参的构造方法：his age is " + age); `
-    `} `
-    
-    `public static void main(String[] args) { `
-       `Chinese cn = new Chinese(); `
-       `cn = new Chinese("codersai"); `
-       `cn = new Chinese("codersai", 18); `
-    `} `
-`}`
+`class Country {
+    String name;
+    void value() {
+       name = "China";
+    }
+}
+  
+class City extends Country {
+    String name;
+    void value() {
+    name = "Shanghai";
+    super.value();      //调用父类的方法
+    System.out.println(name);
+    System.out.println(super.name);
+    }
+  
+    public static void main(String[] args) {
+       City c=new City();
+       c.value();
+       }
+}`
 运行结果：
 
 父类·无参数构造方法： A Person.
