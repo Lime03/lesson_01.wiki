@@ -25,7 +25,7 @@ public class test1 {
         Person Harry = new Person();
         System.out.println("Harry's age is "+Harry.GetAge(12));
     }
-}       `
+}`
 运行结果：
 
 初始化年龄：10
